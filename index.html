@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MysteryMart — Curated for Dreamers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pk:#ec4899;--pkl:#ffd6e8;--pkm:#ffadd4;
+  --lv:#c084fc;--gold:#f5c842;--gd:#d4a017;
+  --td:#4a2060;--tm:#7c3aab;--grn:#22c55e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#fce4f0,#f0d6fa 50%,#dce8ff);min-height:100vh;overflow-x:hidden;color:var(--td);}
+/* PAGES */
+.pg{display:none;min-height:100vh;position:relative;z-index:2;padding-top:68px;}
+.pg.on{display:block;}
+/* CLOUDS */
+.clouds{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.cl{position:absolute;border-radius:50px;opacity:.48;animation:fcl linear infinite;}
+.cl::before,.cl::after{content:'';position:absolute;border-radius:50%;background:inherit;}
+.cl1{width:170px;height:65px;background:#ffd6e8;top:7%;animation-duration:28s;left:-200px;}
+.cl1::before{width:85px;height:85px;top:-38px;left:18px;}.cl1::after{width:65px;height:65px;top:-28px;left:78px;}
+.cl2{width:210px;height:78px;background:#e8d5f5;top:22%;animation-duration:36s;animation-delay:5s;left:-250px;}
+.cl2::before{width:105px;height:105px;top:-48px;left:28px;}.cl2::after{width:78px;height:78px;top:-33px;left:105px;}
+.cl3{width:155px;height:58px;background:#dce8ff;top:54%;animation-duration:31s;animation-delay:12s;left:-200px;}
+.cl3::before{width:78px;height:78px;top:-33px;left:18px;}.cl3::after{width:58px;height:58px;top:-24px;left:72px;}
+.cl4{width:195px;height:72px;background:#ffd6e8;top:76%;animation-duration:40s;animation-delay:8s;left:-235px;}
+.cl4::before{width:98px;height:98px;top:-43px;left:28px;}.cl4::after{width:72px;height:72px;top:-30px;left:98px;}
+@keyframes fcl{from{transform:translateX(0);}to{transform:translateX(calc(100vw + 280px));}}
+/* BUBBLES */
+.bbl{position:fixed;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),rgba(255,214,232,.08));border:1px solid rgba(255,255,255,.35);pointer-events:none;z-index:1;animation:brise linear infinite;}
+.b1{width:20px;height:20px;left:11%;bottom:-25px;animation-duration:11s;}
+.b2{width:15px;height:15px;left:46%;bottom:-25px;animation-duration:9s;animation-delay:3s;}
+.b3{width:26px;height:26px;left:76%;bottom:-25px;animation-duration:14s;animation-delay:6s;}
+.b4{width:12px;height:12px;left:31%;bottom:-25px;animation-duration:10s;animation-delay:1s;}
+@keyframes brise{from{transform:translateY(0);opacity:.7;}to{transform:translateY(-110vh) translateX(22px);opacity:0;}}
+/* SPARKLES */
+.sp{position:fixed;pointer-events:none;z-index:1;font-size:1rem;animation:spfl 4s ease-in-out infinite;opacity:.55;}
+@keyframes spfl{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-13px) rotate(18deg);}}
+.sp1{top:10%;left:4%;}.sp2{top:23%;right:6%;animation-delay:1s;}.sp3{top:55%;left:3%;animation-delay:2s;}.sp4{top:73%;right:4%;animation-delay:.5s;}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(255,214,232,.82);backdrop-filter:blur(18px);border-bottom:2px solid rgba(255,255,255,.6);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:68px;box-shadow:0 4px 20px rgba(244,114,182,.18);}
+.nlogo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gd));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;}
+.nlogo span{font-family:'Dancing Script',cursive;font-size:1.7rem;}
+.nlinks{display:flex;gap:1.4rem;list-style:none;align-items:center;}
+.nlinks a{text-decoration:none;color:var(--td);font-weight:700;font-size:.85rem;cursor:pointer;transition:color .2s;}
+.nlinks a:hover{color:var(--pk);}
+.ncart{background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;border:none;padding:.48rem 1rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.8rem;cursor:pointer;position:relative;box-shadow:0 4px 14px rgba(236,72,153,.36);transition:transform .2s;}
+.ncart:hover{transform:translateY(-2px);}
+.cbadge{position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--td);border-radius:50%;width:19px;height:19px;font-size:.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;transition:transform .3s;}
+/* SECTION HELPERS */
+.sec{padding:4rem 1.5rem;}
+.wrap{max-width:1100px;margin:0 auto;}
+.sh{text-align:center;margin-bottom:2.5rem;}
+.slbl{font-size:.76rem;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--pk);display:block;margin-bottom:.4rem;}
+.stitle{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5vw,3rem);font-weight:900;color:var(--td);line-height:1.1;}
+.stitle .gld{background:linear-gradient(135deg,var(--gold),var(--gd));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sdesc{margin-top:.7rem;font-size:.95rem;color:var(--tm);max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7;}
+.dvd{text-align:center;font-size:1.2rem;letter-spacing:.8rem;color:var(--pk);padding:.8rem;opacity:.5;position:relative;z-index:2;}
+/* HERO */
+.hero{min-height:calc(100vh - 68px);display:flex;align-items:center;justify-content:center;padding:2rem 1.5rem;text-align:center;}
+.hbbl{width:min(480px,88vw);aspect-ratio:1;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.72),rgba(255,255,255,.18) 60%,rgba(255,214,232,.1));border-radius:50%;border:2px solid rgba(255,255,255,.65);box-shadow:0 20px 80px rgba(244,114,182,.26),inset 0 0 60px rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;animation:bpls 6s ease-in-out infinite;margin:0 auto;}
+@keyframes bpls{0%,100%{transform:scale(1) rotate(-1deg);}50%{transform:scale(1.02) rotate(1deg);}}
+.hin{padding:2rem;}
+.hsub{font-size:.8rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--tm);margin-bottom:.4rem;}
+.htitle{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,9vw,5rem);font-weight:900;line-height:.95;background:linear-gradient(135deg,var(--gold),var(--gd) 45%,#f5a623);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.4rem;}
+.htagline{font-family:'Dancing Script',cursive;font-size:1.2rem;color:var(--tm);margin-bottom:1.1rem;}
+.hemoji{font-size:1.7rem;margin-bottom:.9rem;letter-spacing:.3rem;animation:edance 2.5s ease-in-out infinite;}
+@keyframes edance{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.hcta{display:inline-block;background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;padding:.82rem 2.1rem;border-radius:50px;font-weight:800;font-size:.95rem;letter-spacing:1px;box-shadow:0 8px 28px rgba(236,72,153,.42),0 0 0 4px rgba(255,255,255,.5);cursor:pointer;border:none;font-family:'Nunito',sans-serif;transition:transform .2s;}
+.hcta:hover{transform:translateY(-4px) scale(1.04);}
+/* SHIP NOTE */
+.snote{background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.8);border-radius:22px;padding:1.3rem 2rem;text-align:center;max-width:700px;margin:0 auto;backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(244,114,182,.1);}
+.snote h4{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--td);margin-bottom:.35rem;}
+.snote p{font-size:.88rem;color:var(--tm);line-height:1.6;}
+/* BOX CARDS */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1.8rem;}
+.bcard{background:rgba(255,255,255,.62);backdrop-filter:blur(16px);border-radius:28px;border:2px solid rgba(255,255,255,.82);overflow:hidden;box-shadow:0 10px 36px rgba(244,114,182,.14);transition:transform .3s,box-shadow .3s;}
+.bcard:hover{transform:translateY(-6px);box-shadow:0 20px 55px rgba(244,114,182,.25);}
+.btop{padding:0;min-height:200px;overflow:hidden;position:relative;}
+.bbadge{position:absolute;top:.9rem;right:.9rem;background:linear-gradient(135deg,var(--gold),#f5a623);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:.2rem .62rem;border-radius:50px;z-index:2;}
+.bbody{padding:1.2rem 1.5rem 1.5rem;}
+.bname{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;color:var(--td);margin-bottom:.2rem;}
+.bprice{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--pk);margin-bottom:.22rem;}
+.bvibe{font-size:.8rem;color:var(--tm);font-style:italic;margin-bottom:.65rem;font-weight:700;}
+.bhaul{font-size:.8rem;color:var(--tm);line-height:1.65;margin-bottom:.9rem;padding-left:1rem;}
+.bhaul li{margin-bottom:.18rem;}
+/* COMP SELECTOR */
+.csel{background:rgba(255,255,255,.55);border:2px solid var(--pkm);border-radius:16px;padding:.9rem 1rem;margin-bottom:.9rem;}
+.ctitle{font-size:.76rem;font-weight:900;color:var(--td);letter-spacing:1px;text-transform:uppercase;margin-bottom:.35rem;}
+.csub{font-size:.73rem;color:var(--pk);font-weight:700;margin-bottom:.7rem;line-height:1.4;}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;}
+.chip{display:flex;align-items:center;gap:.38rem;padding:.46rem .6rem;border-radius:10px;border:2px solid var(--pkl);background:#fff;cursor:pointer;transition:all .16s;font-size:.76rem;font-weight:700;color:var(--td);user-select:none;}
+.chip:hover{border-color:var(--pk);background:#fff5f9;}
+.chip.on{border-color:var(--pk);background:var(--pkl);color:var(--pk);}
+.chip.dim{opacity:.35;cursor:not-allowed;}
+.cchk{width:14px;height:14px;border-radius:3px;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:.58rem;flex-shrink:0;}
+.chip.on .cchk{background:var(--pk);border-color:var(--pk);color:#fff;}
+.cbar{margin-top:.7rem;height:5px;background:var(--pkl);border-radius:5px;overflow:hidden;}
+.cfill{height:100%;background:linear-gradient(90deg,var(--pk),var(--lv));border-radius:5px;transition:width .3s;}
+.clbl{font-size:.71rem;color:var(--tm);margin-top:.32rem;font-weight:700;text-align:right;}
+.clbl span{color:var(--pk);}
+.abtn{width:100%;padding:.75rem 1.2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.86rem;cursor:pointer;letter-spacing:.4px;border:none;transition:transform .2s,opacity .2s;}
+.abtn.rdy{background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;box-shadow:0 5px 18px rgba(236,72,153,.33);}
+.abtn.rdy:hover{transform:scale(1.03);}
+.abtn.idle{background:var(--pkl);color:var(--tm);cursor:default;}
+/* BEDAZZLE SECTION */
+.bzgrid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;max-width:1000px;margin:0 auto;}
+@media(max-width:700px){.bzgrid{grid-template-columns:1fr;}}
+.bzvis{background:radial-gradient(circle at 40% 40%,#fff0f8,#f8e4ff);border-radius:32px;border:3px solid rgba(255,255,255,.8);box-shadow:0 15px 50px rgba(244,114,182,.18);padding:2.8rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.bzvis::before{content:'✨💎✨';position:absolute;top:.7rem;left:50%;transform:translateX(-50%);font-size:1.3rem;letter-spacing:.7rem;animation:gltr 2s ease-in-out infinite;}
+@keyframes gltr{0%,100%{opacity:1;}50%{opacity:.3;}}
+.bzitem{font-size:5rem;display:block;animation:sp3d 8s linear infinite;margin:1rem 0;}
+@keyframes sp3d{0%{transform:perspective(400px) rotateY(0deg);}100%{transform:perspective(400px) rotateY(360deg);}}
+.bzspar{font-size:1.5rem;letter-spacing:.4rem;}
+.bzinfo h3{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900;color:var(--td);margin-bottom:.65rem;line-height:1.2;}
+.bzinfo p{color:var(--tm);line-height:1.7;margin-bottom:.9rem;font-size:.93rem;}
+.bzopts{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:1.2rem;}
+.bzopt{background:rgba(255,255,255,.7);border:2px solid var(--pkl);border-radius:14px;padding:.85rem;text-align:center;transition:border-color .2s,transform .2s;cursor:pointer;}
+.bzopt:hover{border-color:var(--pk);transform:scale(1.03);}
+.oic{font-size:1.7rem;margin-bottom:.18rem;}
+.onm{font-weight:800;font-size:.85rem;color:var(--td);}
+.oprc{font-size:.75rem;color:var(--tm);}
+.cbtn{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,var(--gold),var(--gd));color:#fff;border:none;padding:.9rem 2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 8px 24px rgba(212,160,23,.36);transition:transform .2s,background .4s,box-shadow .4s;}
+.cbtn:hover{transform:translateY(-3px);}
+.cbtn.added{background:linear-gradient(135deg,#22c55e,#16a34a)!important;box-shadow:0 8px 24px rgba(34,197,94,.38)!important;}
+/* HOW IT WORKS */
+.hwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1.7rem;max-width:880px;margin:0 auto;}
+.hwstep{text-align:center;padding:1.7rem 1.3rem;background:rgba(255,255,255,.52);border-radius:24px;border:2px solid rgba(255,255,255,.82);backdrop-filter:blur(10px);transition:transform .3s;}
+.hwstep:hover{transform:translateY(-6px);}
+.hwnum{width:44px;height:44px;background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;margin:0 auto .85rem;box-shadow:0 5px 18px rgba(236,72,153,.3);}
+.hwic{font-size:2.2rem;margin-bottom:.65rem;}
+.hwstep h4{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--td);margin-bottom:.38rem;}
+.hwstep p{font-size:.85rem;color:var(--tm);line-height:1.6;}
+/* TESTIMONIALS */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.3rem;max-width:880px;margin:0 auto;}
+.tc{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border-radius:22px;padding:1.6rem;border:2px solid rgba(255,255,255,.9);}
+.tst{font-size:.92rem;margin-bottom:.65rem;letter-spacing:2px;}
+.ttxt{font-size:.9rem;color:var(--tm);line-height:1.7;margin-bottom:.85rem;font-style:italic;}
+.tauth{display:flex;align-items:center;gap:.7rem;}
+.tav{width:36px;height:36px;border-radius:50%;font-size:1.3rem;display:flex;align-items:center;justify-content:center;background:var(--pkl);}
+.tnm{font-weight:800;font-size:.85rem;color:var(--td);}
+.tsub{font-size:.71rem;color:var(--tm);}
+/* NEWSLETTER */
+.nlbox{background:rgba(255,255,255,.57);backdrop-filter:blur(20px);border-radius:32px;border:2px solid rgba(255,255,255,.8);padding:2.6rem 2rem;max-width:560px;margin:0 auto;text-align:center;}
+.nlbox h3{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--td);margin-bottom:.38rem;}
+.nlbox p{color:var(--tm);margin-bottom:1.2rem;font-size:.91rem;}
+.nlform{display:flex;gap:.65rem;flex-wrap:wrap;justify-content:center;}
+.nlinput{flex:1;min-width:200px;padding:.75rem 1.2rem;border-radius:50px;border:2px solid var(--pkl);background:#fff;font-family:'Nunito',sans-serif;font-size:.87rem;outline:none;transition:border-color .2s;color:var(--td);}
+.nlinput:focus{border-color:var(--pk);}
+.nlbtn{background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;border:none;padding:.75rem 1.5rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;font-size:.85rem;transition:transform .2s;white-space:nowrap;}
+.nlbtn:hover{transform:scale(1.04);}
+/* CHECKOUT */
+.cowrap{max-width:980px;margin:0 auto;padding:2rem 1.5rem;}
+.pgh{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--td);margin-bottom:.28rem;}
+.pgs{color:var(--tm);font-size:.93rem;margin-bottom:1.6rem;}
+.dlybanner{background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;border-radius:16px;padding:1rem 1.4rem;margin-bottom:1.6rem;display:flex;align-items:flex-start;gap:.8rem;box-shadow:0 6px 22px rgba(185,28,28,.32);border:1.5px solid rgba(255,255,255,.22);}
+.dlybanner-icon{font-size:1.6rem;flex-shrink:0;}
+.dlybanner-title{font-weight:900;font-size:.95rem;margin-bottom:.18rem;}
+.dlybanner-text{font-size:.83rem;line-height:1.52;opacity:.93;}
+.cogrid{display:grid;grid-template-columns:1.35fr 1fr;gap:1.8rem;}
+@media(max-width:740px){.cogrid{grid-template-columns:1fr;}}
+.panel{background:rgba(255,255,255,.65);backdrop-filter:blur(16px);border-radius:24px;border:2px solid rgba(255,255,255,.88);padding:1.7rem;}
+.panel h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--td);margin-bottom:1.1rem;}
+/* CART ITEMS */
+.citem{display:flex;align-items:flex-start;gap:.85rem;padding:.85rem 0;border-bottom:1.5px solid var(--pkl);}
+.citem:last-child{border-bottom:none;}
+.cic{font-size:2.2rem;min-width:44px;text-align:center;}
+.cii{flex:1;}
+.cin{font-weight:800;color:var(--td);font-size:.93rem;}
+.citags{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.28rem;}
+.citag{background:var(--pkl);color:var(--pk);font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:50px;}
+.cipr{font-family:'Playfair Display',serif;font-weight:900;color:var(--pk);font-size:1.05rem;min-width:52px;text-align:right;}
+.cirm{background:none;border:none;color:var(--tm);cursor:pointer;font-size:.95rem;padding:.18rem;transition:color .2s;line-height:1;}
+.cirm:hover{color:var(--pk);}
+.cempty{text-align:center;padding:2.2rem 1rem;color:var(--tm);}
+.cempty-ic{font-size:3.2rem;margin-bottom:.7rem;}
+/* FORM */
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+@media(max-width:480px){.frow{grid-template-columns:1fr;}}
+.fg{margin-bottom:.82rem;}
+.fl{display:block;font-size:.76rem;font-weight:900;color:var(--td);margin-bottom:.28rem;letter-spacing:.45px;text-transform:uppercase;}
+.fi,.fta,.fsel{width:100%;padding:.68rem .95rem;border-radius:13px;border:2px solid var(--pkl);background:#fff;font-family:'Nunito',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s;color:var(--td);}
+.fi:focus,.fta:focus,.fsel:focus{border-color:var(--pk);}
+.fta{height:76px;resize:vertical;}
+.fi.err{border-color:#ef4444;}
+/* ORDER SUMMARY */
+.osum{background:var(--pkl);border-radius:15px;padding:1.1rem;margin:.75rem 0;}
+.osum h4{font-weight:900;color:var(--td);margin-bottom:.62rem;font-size:.88rem;text-transform:uppercase;letter-spacing:.45px;}
+.orow{display:flex;justify-content:space-between;font-size:.85rem;color:var(--tm);margin-bottom:.22rem;font-weight:700;}
+.ototl{display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--td);border-top:2px solid var(--pkm);margin-top:.6rem;padding-top:.6rem;}
+.sninfo{background:rgba(255,255,255,.6);border-radius:12px;padding:.78rem .95rem;margin:.72rem 0;font-size:.8rem;color:var(--tm);line-height:1.5;}
+.sninfo strong{color:var(--td);display:block;margin-bottom:.18rem;}
+.wannote{background:rgba(37,211,102,.1);border:1.5px solid rgba(37,211,102,.36);border-radius:13px;padding:.82rem .95rem;font-size:.8rem;color:#166534;line-height:1.5;font-weight:700;margin:.72rem 0;}
+.pobtn{width:100%;background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;border:none;padding:.95rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.97rem;cursor:pointer;box-shadow:0 6px 22px rgba(236,72,153,.35);transition:transform .2s;letter-spacing:.45px;margin-top:.4rem;}
+.pobtn:hover{transform:translateY(-3px);}
+.pobtn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.back-btn{background:none;border:none;color:var(--tm);font-family:'Nunito',sans-serif;font-weight:700;font-size:.87rem;cursor:pointer;margin-bottom:1.1rem;display:flex;align-items:center;gap:.35rem;transition:color .2s;}
+.back-btn:hover{color:var(--pk);}
+/* CONTACT */
+.ctcard{background:rgba(255,255,255,.65);backdrop-filter:blur(18px);border-radius:32px;border:2px solid rgba(255,255,255,.88);padding:2.8rem 2.4rem;max-width:660px;margin:0 auto;}
+.ctcard h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--td);text-align:center;margin-bottom:.3rem;}
+.ctcard .sub{text-align:center;color:var(--tm);margin-bottom:1.8rem;font-size:.91rem;}
+.sbtn{width:100%;background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;border:none;padding:.95rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.97rem;cursor:pointer;box-shadow:0 6px 22px rgba(236,72,153,.35);transition:transform .2s;}
+.sbtn:hover{transform:translateY(-3px);}
+.ctsent{display:none;text-align:center;padding:1.8rem;}
+/* T&C */
+.tnccard{background:rgba(255,255,255,.65);backdrop-filter:blur(18px);border-radius:32px;border:2px solid rgba(255,255,255,.88);padding:2.8rem 2.4rem;max-width:760px;margin:0 auto;}
+.tnccard h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--td);margin-bottom:.3rem;}
+.tncmeta{color:var(--tm);margin-bottom:1.8rem;font-size:.86rem;}
+.tncsec{margin-bottom:1.7rem;}
+.tncsec h3{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:900;color:var(--pk);margin-bottom:.55rem;}
+.tncsec p,.tncsec li{color:var(--tm);line-height:1.8;font-size:.9rem;}
+.tncsec ul{padding-left:1.2rem;margin-top:.38rem;}
+.tncsec ul li{margin-bottom:.38rem;}
+.tnca{background:linear-gradient(135deg,rgba(244,114,182,.1),rgba(192,132,252,.1));border:2px solid var(--pkl);border-radius:13px;padding:.95rem 1.2rem;margin-top:.65rem;}
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(74,32,96,.55);z-index:999;display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px);}
+.modal.hide{display:none;}
+.mbox{background:#fff;border-radius:32px;padding:2.6rem;text-align:center;max-width:440px;width:100%;box-shadow:0 30px 80px rgba(74,32,96,.28);border:3px solid var(--pkl);}
+.mic{font-size:4.2rem;margin-bottom:.9rem;}
+.mbox h2{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--td);margin-bottom:.45rem;}
+.mbox p{color:var(--tm);line-height:1.7;margin-bottom:1.4rem;font-size:.91rem;}
+.mclose{background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;border:none;padding:.75rem 1.9rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;font-size:.93rem;}
+/* BEDAZZLE WIZARD PAGE */
+.bzwrap{max-width:660px;margin:0 auto;padding:2rem 1.5rem;}
+.bzcard{background:rgba(255,255,255,.68);backdrop-filter:blur(18px);border-radius:32px;border:2px solid rgba(255,255,255,.88);padding:2.6rem 2.3rem;}
+.bzbanner{background:linear-gradient(135deg,#111,#3a0000);color:#fff;border-radius:16px;padding:1rem 1.3rem;margin-bottom:1.8rem;display:flex;align-items:flex-start;gap:.8rem;border:1.5px solid rgba(255,80,80,.38);}
+.bzbic{font-size:1.5rem;flex-shrink:0;margin-top:.05rem;}
+.bzbtxt strong{display:block;font-size:.92rem;font-weight:900;color:#ff6b6b;margin-bottom:.25rem;}
+.bzbtxt p{font-size:.8rem;line-height:1.53;color:rgba(255,255,255,.83);}
+.bzprog{display:flex;gap:.45rem;margin-bottom:1.8rem;align-items:center;}
+.bzdot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;border:2.5px solid var(--pkl);color:var(--tm);transition:all .3s;flex-shrink:0;}
+.bzdot.done{background:var(--grn);border-color:var(--grn);color:#fff;}
+.bzdot.active{background:linear-gradient(135deg,var(--pk),var(--lv));border-color:var(--pk);color:#fff;}
+.bzline{flex:1;height:3px;background:var(--pkl);border-radius:3px;transition:background .3s;}
+.bzline.done{background:var(--grn);}
+.bzpanel{display:none;}
+.bzpanel.on{display:block;}
+.bzsttl{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:900;color:var(--td);margin-bottom:.3rem;}
+.bzssub{color:var(--tm);font-size:.88rem;margin-bottom:1.5rem;line-height:1.55;}
+/* COLOR SWATCHES */
+.swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:.65rem;margin-bottom:.9rem;}
+.swatch{border-radius:13px;border:3px solid transparent;padding:.5rem .28rem;text-align:center;cursor:pointer;transition:all .18s;font-size:.68rem;font-weight:800;color:var(--td);}
+.swatch:hover{transform:scale(1.06);}
+.swatch.on{border-color:var(--pk);box-shadow:0 0 0 3px rgba(236,72,153,.22);}
+.swcirc{width:36px;height:36px;border-radius:50%;margin:0 auto .35rem;border:2px solid rgba(0,0,0,.08);}
+/* PRODUCT CHIPS */
+.pchips{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.1rem;}
+@media(max-width:460px){.pchips{grid-template-columns:1fr 1fr;}}
+.pchip{border-radius:18px;border:2.5px solid var(--pkl);background:#fff;padding:1.1rem .75rem;text-align:center;cursor:pointer;transition:all .2s;font-weight:800;font-size:.83rem;color:var(--td);}
+.pchip:hover{border-color:var(--pk);background:#fff5f9;}
+.pchip.on{border-color:var(--pk);background:var(--pkl);color:var(--pk);}
+.pchip .pic{font-size:1.8rem;display:block;margin-bottom:.35rem;}
+.bznxt{width:100%;background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;border:none;padding:.85rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.93rem;cursor:pointer;box-shadow:0 5px 18px rgba(236,72,153,.32);transition:transform .2s;margin-top:.45rem;}
+.bznxt:hover{transform:translateY(-3px);}
+.bznxt:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.bzbk{background:none;border:none;color:var(--tm);font-family:'Nunito',sans-serif;font-weight:700;font-size:.86rem;cursor:pointer;margin-top:.7rem;display:flex;align-items:center;gap:.3rem;transition:color .2s;}
+.bzbk:hover{color:var(--pk);}
+.bzsucc{text-align:center;padding:1.3rem 0;}
+.bzsucc-ic{font-size:4.2rem;margin-bottom:.9rem;}
+.bzsucc h3{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:900;color:var(--td);margin-bottom:.45rem;}
+.bzsucc p{color:var(--tm);line-height:1.7;font-size:.92rem;}
+/* FOOTER */
+footer{position:relative;z-index:2;background:rgba(74,32,96,.92);backdrop-filter:blur(20px);color:var(--pkl);padding:2.6rem 2rem 2rem;text-align:center;}
+.flogo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--gold),#f5a623);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.38rem;}
+.ftagline{font-family:'Dancing Script',cursive;font-size:1rem;color:var(--pkm);margin-bottom:1.6rem;}
+.flinks{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.6rem;}
+.flinks a{color:var(--pkl);text-decoration:none;font-size:.85rem;font-weight:600;transition:color .2s;cursor:pointer;}
+.flinks a:hover{color:var(--gold);}
+.fsoc{display:flex;gap:.75rem;justify-content:center;margin-bottom:1.6rem;}
+.fsb{width:38px;height:38px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;transition:background .2s,transform .2s;}
+.fsb:hover{background:var(--pk);transform:scale(1.1);}
+.fcopy{font-size:.76rem;color:rgba(255,214,232,.42);}
+@media(max-width:580px){.nlinks{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- ATMOSPHERE -->
+
+<div class="clouds"><div class="cl cl1"></div><div class="cl cl2"></div><div class="cl cl3"></div><div class="cl cl4"></div></div>
+<div class="sp sp1">⭐</div><div class="sp sp2">✨</div><div class="sp sp3">💫</div><div class="sp sp4">⭐</div>
+<div class="bbl b1"></div><div class="bbl b2"></div><div class="bbl b3"></div><div class="bbl b4"></div>
+
+<!-- NAV -->
+
+<nav>
+  <div class="nlogo" onclick="goPage('home')"><span>M</span>ysteryMart</div>
+  <ul class="nlinks">
+    <li><a onclick="goPage('home');goSection('#boxes')">Mystery Boxes</a></li>
+    <li><a onclick="goPage('home');goSection('#bedazzle')">Bedazzle ✨</a></li>
+    <li><a onclick="goPage('contact')">Contact</a></li>
+    <li><a onclick="goPage('tnc')">T&amp;C</a></li>
+  </ul>
+  <button class="ncart" onclick="goPage('checkout')">🛒 Cart<span class="cbadge" id="cbadge">0</span></button>
+</nav>
+
+<!-- ████ HOME ████ -->
+
+<div id="pg-home" class="pg on">
+
+  <!-- HERO -->
+
+  <div class="hero">
+    <div class="hbbl">
+      <div class="hin">
+        <p class="hsub">✦ Curated for Dreamers ✦</p>
+        <h1 class="htitle">Mystery<br>Mart</h1>
+        <p class="htagline">Every box, a little dream 🐾</p>
+        <div class="hemoji">🎁💄🌸💎🍭</div>
+        <button class="hcta" onclick="goSection('#boxes')">✨ Shop Mystery Boxes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dvd">✦ ✦ ✦ ✦ ✦</div>
+
+  <!-- SHIPPING NOTE -->
+
+  <div class="sec" style="padding:1.5rem 1.5rem 0;">
+    <div class="snote">
+      <h4>📦 Shipping Cost — Paid Separately</h4>
+      <p>All box prices are for contents only. Shipping is calculated separately and collected via <strong>Jawa's WhatsApp payment link only</strong>. No hidden fees ✨</p>
+    </div>
+  </div>
+
+  <!-- MYSTERY BOXES -->
+
+  <div class="sec" id="boxes">
+    <div class="wrap">
+      <div class="sh">
+        <span class="slbl">✦ Surprise Awaits ✦</span>
+        <h2 class="stitle">Mystery <span class="gld">Boxes</span></h2>
+        <p class="sdesc">Pick your size, tap the themes you'd love, and add to cart. Every box is a handpicked surprise! 🎁</p>
+      </div>
+      <div class="bgrid" id="boxes-grid"></div>
+    </div>
+  </div>
+
+  <div class="dvd">💎 💎 💎 💎 💎</div>
+
+  <!-- BEDAZZLE -->
+
+  <div class="sec" id="bedazzle">
+    <div class="wrap">
+      <div class="sh">
+        <span class="slbl">✦ Custom Orders ✦</span>
+        <h2 class="stitle">Bedazzle <span class="gld">Commissions</span></h2>
+        <p class="sdesc">Hand-placed rhinestones, custom colors, brand new products only ✨</p>
+      </div>
+      <div class="bzgrid">
+        <div class="bzvis">
+          <span class="bzitem">👜</span>
+          <div class="bzspar">💎✨💎✨💎</div>
+        </div>
+        <div class="bzinfo">
+          <h3>Turn Anything Into<br><span style="color:var(--pk)">Pure Crystal Magic</span> ✨</h3>
+          <p>Phone cases, sneakers, bags, sunglasses — custom bedazzling with hand-placed rhinestones. Brand new products only. Each piece is one-of-a-kind.</p>
+          <div class="bzopts">
+            <div class="bzopt"><div class="oic">📱</div><div class="onm">Phone Case</div><div class="oprc">From 5 KD</div></div>
+            <div class="bzopt"><div class="oic">👟</div><div class="onm">Shoes</div><div class="oprc">From 10 KD</div></div>
+            <div class="bzopt"><div class="oic">👜</div><div class="onm">Bag / Purse</div><div class="oprc">From 8 KD</div></div>
+            <div class="bzopt"><div class="oic">🕶️</div><div class="onm">Accessories</div><div class="oprc">From 4 KD</div></div>
+          </div>
+          <button class="cbtn" id="cbtn-main" onclick="commissionToCart(this)">💎 Request a Commission</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dvd">🌸 🌸 🌸 🌸 🌸</div>
+
+  <!-- HOW IT WORKS -->
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="sh">
+        <span class="slbl">✦ Simple & Fun ✦</span>
+        <h2 class="stitle">How It <span class="gld">Works</span></h2>
+      </div>
+      <div class="hwgrid">
+        <div class="hwstep"><div class="hwnum">1</div><div class="hwic">🎁</div><h4>Pick Your Box</h4><p>Choose a mystery box size and tap your theme preferences.</p></div>
+        <div class="hwstep"><div class="hwnum">2</div><div class="hwic">💳</div><h4>Checkout</h4><p>Fill your details. Your order goes straight to us via WhatsApp!</p></div>
+        <div class="hwstep"><div class="hwnum">3</div><div class="hwic">📦</div><h4>Unbox the Magic</h4><p>Your dreamy box arrives wrapped in love. Enjoy every surprise inside!</p></div>
+        <div class="hwstep"><div class="hwnum">4</div><div class="hwic">💫</div><h4>Bedazzle It</h4><p>Love something? Order a custom rhinestone commission!</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+
+  <div class="sec" style="background:linear-gradient(135deg,rgba(255,214,232,.4),rgba(220,232,255,.4));">
+    <div class="wrap">
+      <div class="sh">
+        <span class="slbl">✦ Happy Dreamers ✦</span>
+        <h2 class="stitle">They <span class="gld">Love</span> Us 🥹</h2>
+      </div>
+      <div class="tgrid">
+        <div class="tc"><div class="tst">⭐⭐⭐⭐⭐</div><p class="ttxt">"I ordered the Cloud 9 Box and literally screamed when I opened it. The packaging alone is worth it. Getting one every month!!"</p><div class="tauth"><div class="tav">🐰</div><div><div class="tnm">@softbunny.shop</div><div class="tsub">Verified Buyer</div></div></div></div>
+        <div class="tc"><div class="tst">⭐⭐⭐⭐⭐</div><p class="ttxt">"The bedazzle commission on my phone case came out INSANE. I get compliments everywhere. The rhinestone work is so detailed!!"</p><div class="tauth"><div class="tav">🌸</div><div><div class="tnm">@crystalgirl_xo</div><div class="tsub">Commission Client</div></div></div></div>
+        <div class="tc"><div class="tst">⭐⭐⭐⭐⭐</div><p class="ttxt">"The Dreamer Box had a Pop Mart I'd been searching for everywhere! Perfect curation, super fast shipping. Total gem 💎"</p><div class="tauth"><div class="tav">🎭</div><div><div class="tnm">@toycollector.hana</div><div class="tsub">Verified Buyer</div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+
+  <div class="sec">
+    <div class="nlbox">
+      <div style="font-size:2.8rem;margin-bottom:.75rem;">🌟</div>
+      <h3>Join the Dream Club</h3>
+      <p>Early access to drops, exclusive discounts, and dreamy behind-the-scenes content.</p>
+      <div class="nlform">
+        <input type="email" class="nlinput" id="nl-email" placeholder="✉️ your@email.com">
+        <button class="nlbtn" onclick="doNewsletter()">✨ Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ████ CHECKOUT ████ -->
+
+<div id="pg-checkout" class="pg">
+  <div class="sec">
+    <div class="cowrap">
+      <button class="back-btn" onclick="goPage('home')">← Back to Shop</button>
+      <h2 class="pgh">Checkout 🛒</h2>
+      <p class="pgs">Review your picks, fill in your details, and we'll confirm via WhatsApp ✨</p>
+
+```
+  <!-- SHIPPING DELAY BANNER -->
+  <div class="dlybanner">
+    <span class="dlybanner-icon">⚠️</span>
+    <div>
+      <div class="dlybanner-title">Shipping Delay Notice</div>
+      <div class="dlybanner-text">Due to current difficulties, shipping is estimated at <strong style="text-decoration:underline;">15–20 days</strong>. We appreciate your patience — your dreamy order is worth the wait! 💕</div>
+    </div>
+  </div>
+
+  <div class="cogrid">
+    <!-- CART -->
+    <div class="panel">
+      <h3>Your Items</h3>
+      <div id="cart-display"></div>
+    </div>
+
+    <!-- FORM -->
+    <div class="panel">
+      <h3>Delivery Details</h3>
+
+      <div class="frow">
+        <div class="fg"><label class="fl">First Name *</label><input class="fi" id="co-fname" placeholder="First name"></div>
+        <div class="fg"><label class="fl">Last Name *</label><input class="fi" id="co-lname" placeholder="Last name"></div>
+      </div>
+      <div class="fg"><label class="fl">WhatsApp / Phone *</label><input class="fi" id="co-phone" placeholder="+965 XXXX XXXX"></div>
+      <div class="fg"><label class="fl">Email Address *</label><input class="fi" id="co-email" type="email" placeholder="your@email.com"></div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Country *</label><input class="fi" id="co-country" placeholder="e.g. Kuwait"></div>
+        <div class="fg"><label class="fl">Governorate / Area *</label><input class="fi" id="co-area" placeholder="e.g. Salmiya"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Block *</label><input class="fi" id="co-block" placeholder="Block #"></div>
+        <div class="fg"><label class="fl">Street *</label><input class="fi" id="co-street" placeholder="Street name / #"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">House / Apt / Floor</label><input class="fi" id="co-house" placeholder="House / Apt #"></div>
+        <div class="fg"><label class="fl">Postal Code</label><input class="fi" id="co-postal" placeholder="Postal code"></div>
+      </div>
+      <div class="fg"><label class="fl">Order Notes (optional)</label><textarea class="fta" id="co-notes" placeholder="Any special notes..."></textarea></div>
+
+      <div id="order-summary"></div>
+
+      <div class="sninfo"><strong>📦 Shipping Note</strong>Box prices do not include shipping. Shipping cost will be confirmed separately via Jawa's WhatsApp payment link.</div>
+
+      <button class="pobtn" id="po-btn" onclick="placeOrder()">💚 Send Order via WhatsApp</button>
+
+      <div class="wannote">💚 <strong>WhatsApp Payment Only</strong><br>Your order opens as a pre-filled WhatsApp message to us. We'll reply with your payment link. Do <u>not</u> pay any third-party accounts.</div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ████ CONTACT ████ -->
+
+<div id="pg-contact" class="pg">
+  <div class="sec">
+    <button class="back-btn" style="max-width:660px;margin:0 auto;display:flex;" onclick="goPage('home')">← Back to Home</button>
+    <div class="ctcard">
+      <div style="text-align:center;font-size:2.8rem;margin-bottom:.75rem;">💌</div>
+      <h2>Contact Us</h2>
+      <p class="sub">Questions, commission requests, or just saying hi — we'd love to hear from you!</p>
+      <div id="ct-form">
+        <div class="fg"><label class="fl">Your Name *</label><input class="fi" id="ct-name" placeholder="Your name"></div>
+        <div class="fg"><label class="fl">Your Email *</label><input class="fi" id="ct-email" type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label class="fl">Subject</label><input class="fi" id="ct-subject" placeholder="Order question / Commission / General"></div>
+        <div class="fg"><label class="fl">Message *</label><textarea class="fta" id="ct-msg" placeholder="Tell us everything! ✨" style="height:120px;"></textarea></div>
+        <button class="sbtn" onclick="sendContact()">💌 Send Message</button>
+        <p style="font-size:.74rem;color:var(--tm);margin-top:.65rem;text-align:center;">Opens your email app pre-filled to <strong>snailtrailstories@gmail.com</strong></p>
+      </div>
+      <div class="ctsent" id="ct-sent">
+        <div style="font-size:3.8rem;margin-bottom:.9rem;">🌟</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:900;color:var(--td);margin-bottom:.45rem;">Message Sent!</h3>
+        <p style="color:var(--tm);line-height:1.7;">Thank you, dreamer! We'll get back to you at <strong>snailtrailstories@gmail.com</strong> ✨</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████ T&C ████ -->
+
+<div id="pg-tnc" class="pg">
+  <div class="sec">
+    <button class="back-btn" style="max-width:760px;margin:0 auto;display:flex;" onclick="goPage('home')">← Back to Home</button>
+    <div class="tnccard">
+      <h2>Terms &amp; Conditions</h2>
+      <p class="tncmeta">✦ Please read carefully before placing an order ✦</p>
+      <div class="tncsec"><h3>🚫 No Refunds Policy</h3><div class="tnca"><p><strong>All sales are final.</strong> MysteryMart does not accept refunds or returns under standard circumstances. By completing a purchase you agree to this policy in full.</p></div></div>
+      <div class="tncsec"><h3>🎁 Mystery Box Policy</h3><p>Mystery boxes are exactly that — a mystery! You are <strong>not permitted to request, choose, or swap specific items</strong> inside your box. Component preference options are general themes only and do not guarantee any particular product, brand, or item. Every box is curated entirely at our discretion.</p></div>
+      <div class="tncsec"><h3>💳 Payment Policy</h3><div class="tnca"><p>All payments must be made <strong>exclusively through Jawa's official WhatsApp payment link.</strong> We are not responsible for funds sent to third-party accounts or unofficial channels. Always verify with us directly before sending any payment.</p></div></div>
+      <div class="tncsec"><h3>📦 Damage &amp; Returns — Exceptions Only</h3><p>We are not responsible for damages during shipping or handling. A return/refund will only be considered if <em>all</em> of the following conditions are met:</p><ul><li>Return requested <strong>within 1–2 days of purchase.</strong></li><li>A <strong>credible reason</strong> is provided — visible damage or product not meeting reasonable quality standards.</li><li>You provide <strong>clear photos of the front, back, and all sides</strong> of the product before any return is arranged.</li><li>Product is <strong>still in its original packaging</strong> or can be safely repackaged without resealing, retaping, or altering it in any way.</li><li><strong>Do not remove any tags, scan codes, or seals</strong> if you intend to return. Removal of any tags or seals automatically voids return eligibility.</li></ul><div class="tnca" style="margin-top:.85rem;"><p>Returns not meeting every condition listed above will not be processed.</p></div></div>
+      <div class="tncsec"><h3>✉️ Contact &amp; Disputes</h3><p>For concerns or damage claims reach us via <a onclick="goPage('contact')" style="color:var(--pk);cursor:pointer;font-weight:700;">Contact page</a> or <strong>snailtrailstories@gmail.com</strong>. We aim to respond within 1–3 business days.</p></div>
+      <div class="tncsec"><h3>⚖️ Agreement</h3><p>By placing an order with MysteryMart, you confirm you have read, understood, and agreed to all Terms &amp; Conditions above. These terms may be updated at any time without prior notice.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ████ BEDAZZLE WIZARD ████ -->
+
+<div id="pg-bedazzle" class="pg">
+  <div class="sec">
+    <div class="bzwrap">
+      <button class="back-btn" onclick="goPage('home');goSection('#bedazzle')">← Back to Bedazzle</button>
+      <div class="bzcard">
+
+```
+    <!-- WARNING BANNER -->
+    <div class="bzbanner">
+      <span class="bzbic">⚠️</span>
+      <div class="bzbtxt">
+        <strong>Please Read Before Requesting</strong>
+        <p>Not everything can be bedazzled. <strong>We only work on brand new products</strong> — you cannot send us your own items. All products must be purchased new. We reserve the right to decline unsuitable requests.</p>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="bzprog">
+      <div class="bzdot active" id="bzd1">1</div>
+      <div class="bzline" id="bzl1"></div>
+      <div class="bzdot" id="bzd2">2</div>
+      <div class="bzline" id="bzl2"></div>
+      <div class="bzdot" id="bzd3">3</div>
+      <div class="bzline" id="bzl3"></div>
+      <div class="bzdot" id="bzd4">4</div>
+    </div>
+
+    <!-- STEP 1: Colors -->
+    <div class="bzpanel on" id="bzs1">
+      <div class="bzsttl">💎 Choose Your Colors</div>
+      <p class="bzssub">Tap the crystal colors you'd love — select as many as you like!</p>
+      <div class="swgrid" id="sw-grid"></div>
+      <div class="fg">
+        <label class="fl">Other / Special Color Notes</label>
+        <input class="fi" id="bz-coother" placeholder="e.g. Iridescent, AB coating, mix of pink tones...">
+      </div>
+      <button class="bznxt" id="bzb1" onclick="bzGo(2)" disabled>Next → Choose Product</button>
+    </div>
+
+    <!-- STEP 2: Product -->
+    <div class="bzpanel" id="bzs2">
+      <div class="bzsttl">🛍️ What Product?</div>
+      <p class="bzssub">Choose the category that best describes what you'd like bedazzled.</p>
+      <div class="pchips">
+        <div class="pchip" id="pc-makeup" onclick="bzPick('makeup',this)"><span class="pic">💄</span>Makeup</div>
+        <div class="pchip" id="pc-skincare" onclick="bzPick('skincare',this)"><span class="pic">🧴</span>Skincare</div>
+        <div class="pchip" id="pc-phonecase" onclick="bzPick('phonecase',this)"><span class="pic">📱</span>Phone Case</div>
+        <div class="pchip" id="pc-bag" onclick="bzPick('bag',this)"><span class="pic">👜</span>Bag / Purse</div>
+        <div class="pchip" id="pc-shoes" onclick="bzPick('shoes',this)"><span class="pic">👟</span>Shoes</div>
+        <div class="pchip" id="pc-other" onclick="bzPick('other',this)"><span class="pic">✨</span>Other</div>
+      </div>
+      <div id="bz-pdetail" style="display:none;">
+        <div class="fg">
+          <label class="fl" id="bz-plbl">Describe exactly what you want</label>
+          <textarea class="fta" id="bz-pdesc" placeholder="Be as specific as possible..." style="height:90px;"></textarea>
+        </div>
+      </div>
+      <button class="bznxt" id="bzb2" onclick="bzGo(3)" disabled>Next → Your Details</button>
+      <button class="bzbk" onclick="bzGo(1)">← Back</button>
+    </div>
+
+    <!-- STEP 3: Details -->
+    <div class="bzpanel" id="bzs3">
+      <div class="bzsttl">👤 Your Details</div>
+      <p class="bzssub">So we can get back to you with pricing and availability on WhatsApp.</p>
+      <div class="fg">
+        <label class="fl">Your WhatsApp / Phone Number *</label>
+        <input class="fi" id="bz-phone" placeholder="+965 XXXX XXXX">
+        <div style="font-size:.72rem;color:var(--tm);margin-top:.28rem;font-weight:700;">We'll reply with pricing &amp; availability on WhatsApp 💚</div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">First Name *</label><input class="fi" id="bz-fname" placeholder="First name"></div>
+        <div class="fg"><label class="fl">Last Name *</label><input class="fi" id="bz-lname" placeholder="Last name"></div>
+      </div>
+      <div class="fg"><label class="fl">Email Address (optional)</label><input class="fi" id="bz-email" type="email" placeholder="your@email.com"></div>
+      <div class="fg"><label class="fl">Budget Range (optional)</label><input class="fi" id="bz-budget" placeholder="e.g. 10–20 KD"></div>
+      <div class="fg"><label class="fl">Any other details?</label><textarea class="fta" id="bz-extra" placeholder="Anything else we should know..."></textarea></div>
+      <div class="wannote" style="margin-bottom:.8rem;">💚 <strong>Sends directly to our WhatsApp.</strong><br>We'll reply with pricing and next steps. Do not pay anyone until we confirm your commission.</div>
+      <button class="bznxt" onclick="bzSubmit()">💚 Send via WhatsApp</button>
+      <button class="bzbk" onclick="bzGo(2)">← Back</button>
+    </div>
+
+    <!-- STEP 4: Success -->
+    <div class="bzpanel" id="bzs4">
+      <div class="bzsucc">
+        <div class="bzsucc-ic">💎</div>
+        <h3>Request Sent!</h3>
+        <p>Your commission request has been sent to our WhatsApp! 💚<br><br>We'll review and message you back within 1–3 business days with pricing and availability.</p>
+        <button class="bznxt" style="max-width:280px;margin:1.4rem auto 0;" onclick="goPage('home')">Back to Shop 🛍️</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+
+<div class="modal hide" id="success-modal">
+  <div class="mbox">
+    <div class="mic">💚</div>
+    <h2>Order Sent!</h2>
+    <p>Your order has been sent to MysteryMart on <strong>WhatsApp</strong>! 🎉<br><br>We'll reply shortly with your <strong>payment link from Jawa</strong>. Please do not pay any other accounts. Check your WhatsApp now!</p>
+    <button class="mclose" onclick="closeModal()">Back to Shop 🛍️</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="flogo">MysteryMart</div>
+  <div class="ftagline">Curated for Dreamers ✨</div>
+  <div class="flinks">
+    <a onclick="goPage('home')">Mystery Boxes</a>
+    <a onclick="goPage('home');setTimeout(function(){goSection('#bedazzle');},200)">Bedazzle</a>
+    <a onclick="goPage('contact')">Contact Us</a>
+    <a onclick="goPage('tnc')">Terms &amp; Conditions</a>
+  </div>
+  <div class="fsoc"><div class="fsb">📸</div><div class="fsb">🎵</div><div class="fsb">📌</div></div>
+  <p class="fcopy">© 2025 MysteryMart. Made with 💕 for dreamers everywhere.</p>
+</footer>
+
+<script>
+// ════════════════════════════════════════
+// CONFIG
+// ════════════════════════════════════════
+var OWNER_WA = '96596696055';
+
+// ════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════
+var BOXES = [
+  {id:'mini',       name:'Mini Box',        price:5,  emoji:'🎀', badge:'Starter', vibe:'A small treat.',           haul:['1 Pop Mart figure','OR 4–5 small makeup / fidget items'],                                  slots:2, c1:'#ffe4f5',c2:'#f9c6e8',cb:'#f7a8d4',cl:'#f472b6',cr:'#db2777',cs:'#fff0f8',ca:'#ffd6e8'},
+  {id:'small',      name:'Small Box',       price:10, emoji:'🌸', badge:'Value',   vibe:'A decent little haul.',    haul:['2 Pop Marts','2 makeup items','2–3 fidgets'],                                              slots:3, c1:'#ede9ff',c2:'#ddd6fe',cb:'#c4b5fd',cl:'#a78bfa',cr:'#7c3aed',cs:'#f5f0ff',ca:'#e9d5ff'},
+  {id:'big',        name:'Big Box',         price:15, emoji:'💄', badge:'Gift',    vibe:'Feels like a real gift.',  haul:['3 Pop Marts','3 makeup items','5 accessories / fidgets'],                                  slots:4, c1:'#fff3e0',c2:'#ffe0b2',cb:'#ffb74d',cl:'#f59e0b',cr:'#d97706',cs:'#fffbeb',ca:'#fef3c7'},
+  {id:'huge',       name:'Huge Box',        price:20, emoji:'🧸', badge:'Full',    vibe:'Very full.',               haul:['4 Pop Marts','5 makeup / skincare items','8 accessories / fidgets'],                       slots:5, c1:'#e8f5e9',c2:'#c8e6c9',cb:'#81c784',cl:'#4caf50',cr:'#2e7d32',cs:'#f0fdf4',ca:'#dcfce7'},
+  {id:'superlarge', name:'Super Large Box', price:25, emoji:'💎', badge:'Massive', vibe:'A massive variety.',       haul:['5 Pop Marts','7 beauty items','12 fidgets & hair accessories'],                            slots:6, c1:'#fffde7',c2:'#fff9c4',cb:'#fdd835',cl:'#f5c842',cr:'#d4a017',cs:'#fefce8',ca:'#fef9c3'},
+  {id:'dreamer',    name:'Dreamer Box',     price:30, emoji:'🌙', badge:'Ultimate',vibe:'The ultimate collection.', haul:['6 Pop Marts','10 beauty / skincare items','15+ fidgets & accessories'],                     slots:7, c1:'#fce4ec',c2:'#f8bbd0',cb:'#f48fb1',cl:'#e91e8c',cr:'#ad1457',cs:'#fff0f6',ca:'#ffd6e8'},
+  {id:'cloud9',     name:'Cloud 9 Box',     price:45, emoji:'☁️', badge:'✨ Top',  vibe:'Total sensory overload.',  haul:['10 Pop Marts','15 high-end makeup items','A huge handful of accessories & fidgets'],        slots:8, c1:'#e3f2fd',c2:'#bbdefb',cb:'#64b5f6',cl:'#2196f3',cr:'#1565c0',cs:'#eff8ff',ca:'#dbeafe'}
+];
+
+var COMPS = [
+  {id:'accessories',label:'Accessories',        icon:'💍'},
+  {id:'popmart',    label:'Pop Mart',            icon:'🐾'},
+  {id:'skincare',   label:'Skincare (Sephora)',  icon:'🧴'},
+  {id:'fidgets',    label:'Fidgets',             icon:'🌀'},
+  {id:'bags',       label:'Bags / Purses',       icon:'👜'},
+  {id:'nails',      label:'Nails',               icon:'💅'},
+  {id:'makeup',     label:'Makeup',              icon:'💄'},
+  {id:'mystery',    label:'Mystery Surprise',    icon:'🎲'}
+];
+
+var BZ_COLORS = [
+  {n:'Hot Pink',h:'#f472b6'},{n:'Blush',h:'#fda4af'},{n:'Red',h:'#ef4444'},
+  {n:'Lavender',h:'#c084fc'},{n:'Purple',h:'#7c3aed'},{n:'Baby Blue',h:'#93c5fd'},
+  {n:'Sky Blue',h:'#38bdf8'},{n:'Navy',h:'#1e3a5f'},{n:'Mint',h:'#6ee7b7'},
+  {n:'Gold',h:'#f5c842'},{n:'Silver',h:'#cbd5e1'},{n:'White',h:'#f8fafc'},
+  {n:'Black',h:'#1e1e2e'},{n:'Coral',h:'#fb7185'},{n:'Peach',h:'#fbbf80'},
+  {n:'Iridescent',h:'linear-gradient(135deg,#f9a8d4,#a5f3fc,#c4b5fd)'}
+];
+
+var BZ_LABELS = {
+  makeup:   {l:'Which makeup product?',p:'e.g. MAC lipstick in Ruby Woo, Charlotte Tilbury compact...'},
+  skincare: {l:'Which skincare product?',p:'e.g. La Mer moisturiser tub, Tatcha serum bottle...'},
+  phonecase:{l:'What phone model & case style?',p:'e.g. iPhone 15 Pro clear case, full coverage in gold & pink crystals...'},
+  bag:      {l:'What bag or purse?',p:'e.g. small crossbody bag, tote in black with silver crystals on strap...'},
+  shoes:    {l:'What shoes?',p:'e.g. white Nike Air Force 1s, crystal toe caps in pink and white...'},
+  other:    {l:'Describe the item you want bedazzled',p:'Be as specific as possible — product name, size, coverage you want...'}
+};
+
+// ════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════
+var cart = [];
+var sel = {};
+var bzColors = [];
+var bzProduct = '';
+
+function getSel(id){ if(!sel[id]) sel[id]={}; return sel[id]; }
+
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+function goPage(id){
+  var pages = document.querySelectorAll('.pg');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('on');
+  var pg = document.getElementById('pg-'+id);
+  if(pg) pg.classList.add('on');
+  window.scrollTo(0,0);
+  if(id === 'checkout'){ renderCart(); renderSummary(); }
+  if(id === 'bedazzle'){ setTimeout(initWizard,80); }
+}
+
+function goSection(sel){
+  setTimeout(function(){
+    var el = document.querySelector(sel);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  },120);
+}
+
+// ════════════════════════════════════════
+// SVG BOX ART
+// ════════════════════════════════════════
+function makeBoxSVG(b){
+  var uid = b.id;
+  var lbl2 = b.name.replace(b.name.split(' ')[0]+' ','');
+  var lbl1 = b.name.split(' ')[0];
+  if(b.id === 'superlarge'){ lbl1='Super'; lbl2='Large Box'; }
+  else if(b.id === 'cloud9'){ lbl1='Cloud 9'; lbl2='Box'; }
+  else { lbl1=b.name.replace(' Box',''); lbl2='Box'; }
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" style="width:100%;height:100%;display:block;">'
+    +'<defs>'
+    +'<linearGradient id="g1-'+uid+'" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="'+b.c1+'"/><stop offset="100%" stop-color="'+b.c2+'"/></linearGradient>'
+    +'<linearGradient id="g2-'+uid+'" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="'+b.cl+'"/><stop offset="100%" stop-color="'+b.cb+'"/></linearGradient>'
+    +'<linearGradient id="g3-'+uid+'" x1="0%" y1="0%" x2="10%" y2="100%"><stop offset="0%" stop-color="'+b.cb+'" stop-opacity=".95"/><stop offset="100%" stop-color="'+b.cl+'" stop-opacity=".85"/></linearGradient>'
+    +'<filter id="gw-'+uid+'"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    +'</defs>'
+    +'<rect width="280" height="200" fill="url(#g1-'+uid+')"/>'
+    +'<text x="22" y="38" font-size="12" opacity=".5" fill="'+b.cs+'">✦</text>'
+    +'<text x="246" y="44" font-size="10" opacity=".4" fill="'+b.cs+'">★</text>'
+    +'<text x="18" y="158" font-size="10" opacity=".38" fill="'+b.cs+'">✦</text>'
+    +'<text x="254" y="162" font-size="13" opacity=".45" fill="'+b.cs+'">✦</text>'
+    +'<text x="128" y="24" font-size="9" opacity=".45" fill="'+b.cs+'">★</text>'
+    +'<text x="58" y="178" font-size="8" opacity=".38" fill="'+b.cs+'">✦</text>'
+    +'<text x="212" y="180" font-size="9" opacity=".42" fill="'+b.cs+'">★</text>'
+    +'<ellipse cx="140" cy="178" rx="64" ry="8" fill="rgba(0,0,0,0.12)"/>'
+    +'<rect x="76" y="112" width="128" height="64" rx="7" fill="url(#g3-'+uid+')"/>'
+    +'<rect x="76" y="112" width="20" height="64" rx="4" fill="rgba(0,0,0,0.07)"/>'
+    +'<rect x="84" y="118" width="24" height="44" rx="4" fill="rgba(255,255,255,0.22)"/>'
+    +'<rect x="68" y="89" width="144" height="30" rx="7" fill="url(#g2-'+uid+')"/>'
+    +'<rect x="68" y="89" width="18" height="30" rx="5" fill="rgba(0,0,0,0.06)"/>'
+    +'<rect x="76" y="94" width="36" height="9" rx="4" fill="rgba(255,255,255,0.38)"/>'
+    +'<rect x="131" y="112" width="18" height="64" rx="3" fill="'+b.cr+'" opacity=".72"/>'
+    +'<rect x="68" y="99" width="144" height="12" rx="3" fill="'+b.cr+'" opacity=".72"/>'
+    +'<ellipse cx="124" cy="89" rx="20" ry="11" fill="'+b.cr+'" opacity=".88" transform="rotate(-22,124,89)"/>'
+    +'<ellipse cx="156" cy="89" rx="20" ry="11" fill="'+b.cr+'" opacity=".88" transform="rotate(22,156,89)"/>'
+    +'<circle cx="140" cy="89" r="9" fill="'+b.cr+'"/>'
+    +'<circle cx="140" cy="89" r="4.5" fill="rgba(255,255,255,0.55)"/>'
+    +'<text x="166" y="72" font-size="16" fill="'+b.cs+'" filter="url(#gw-'+uid+')" opacity=".92">✨</text>'
+    +'<text x="97" y="68" font-size="13" fill="'+b.cs+'" filter="url(#gw-'+uid+')" opacity=".82">⭐</text>'
+    +'<text x="188" y="90" font-size="11" fill="'+b.ca+'" opacity=".82">✦</text>'
+    +'<text x="80" y="91" font-size="10" fill="'+b.ca+'" opacity=".78">✦</text>'
+    +'<text x="148" y="57" font-size="10" fill="'+b.cs+'" opacity=".68">★</text>'
+    +'<text x="140" y="136" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="15" font-weight="900" fill="rgba(255,255,255,0.97)" filter="url(#gw-'+uid+')" stroke="rgba(0,0,0,0.1)" stroke-width="0.4">'+lbl1+'</text>'
+    +'<text x="140" y="155" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.85)" filter="url(#gw-'+uid+')">'+lbl2+'</text>'
+    +'</svg>';
+}
+
+// ════════════════════════════════════════
+// RENDER BOXES
+// ════════════════════════════════════════
+function renderBoxes(){
+  var grid = document.getElementById('boxes-grid');
+  if(!grid) return;
+  var html = '';
+  for(var i=0;i<BOXES.length;i++){
+    var box = BOXES[i];
+    var s = getSel(box.id);
+    var n = Object.keys(s).length;
+    var pct = Math.round((n/box.slots)*100);
+    var ready = n > 0;
+    var chips = '';
+    for(var j=0;j<COMPS.length;j++){
+      var c = COMPS[j];
+      var isSel = !!s[c.id];
+      var maxed = !isSel && n >= box.slots;
+      var cls = 'chip' + (isSel ? ' on' : '') + (maxed ? ' dim' : '');
+      chips += '<div class="' + cls + '" onclick="toggleComp(this)" data-box="' + box.id + '" data-comp="' + c.id + '" data-max="' + box.slots + '">'
+        + '<span class="cchk">' + (isSel ? '&#10003;' : '') + '</span>' + c.icon + ' ' + c.label
+        + '</div>';
+    }
+    var haulItems = '';
+    for(var k=0;k<box.haul.length;k++) haulItems += '<li>' + box.haul[k] + '</li>';
+    var addBtn = ready
+      ? '<button class="abtn rdy" onclick="addToCart(this.dataset.id)" data-id="' + box.id + '">&#128722; Add to Cart</button>'
+      : '<button class="abtn idle">&#128070; Select at least 1 theme above</button>';
+    html += '<div class="bcard">'
+      + '<div class="btop">' + makeBoxSVG(box) + '<span class="bbadge">' + box.badge + '</span></div>'
+      + '<div class="bbody">'
+      + '<h3 class="bname">' + box.name + '</h3>'
+      + '<div class="bprice">' + box.price + ' KD</div>'
+      + '<div class="bvibe">&ldquo;' + box.vibe + '&rdquo;</div>'
+      + '<ul class="bhaul">' + haulItems + '</ul>'
+      + '<div class="csel">'
+      + '<div class="ctitle">&#10022; Choose Your Themes</div>'
+      + '<div class="csub">Tap what you\'d love &mdash; up to <strong>' + box.slots + '</strong> preferences (guides our curation, not a guarantee!)</div>'
+      + '<div class="cgrid">' + chips + '</div>'
+      + '<div class="cbar"><div class="cfill" style="width:' + pct + '%"></div></div>'
+      + '<div class="clbl"><span>' + n + '</span> / ' + box.slots + ' selected</div>'
+      + '</div>'
+      + addBtn
+      + '</div></div>';
+  }
+  grid.innerHTML = html;
+}
+
+function toggleComp(el){
+  var boxId = el.dataset.box;
+  var compId = el.dataset.comp;
+  var maxSlots = parseInt(el.dataset.max);
+  var s = getSel(boxId);
+  var n = Object.keys(s).length;
+  if(s[compId]){ delete s[compId]; }
+  else { if(n >= maxSlots) return; s[compId]=true; }
+  renderBoxes();
+}
+
+// ════════════════════════════════════════
+// CART
+// ════════════════════════════════════════
+function addToCart(elOrId){
+  var boxId = (typeof elOrId === 'string') ? elOrId : elOrId.dataset.id;
+  var box = null;
+  for(var i=0;i<BOXES.length;i++) if(BOXES[i].id===boxId){ box=BOXES[i]; break; }
+  if(!box) return;
+  var s = getSel(boxId);
+  var keys = Object.keys(s);
+  if(!keys.length) return;
+
+  var labels = [];
+  for(var i=0;i<keys.length;i++){
+    var cid = keys[i];
+    for(var j=0;j<COMPS.length;j++){
+      if(COMPS[j].id===cid){ labels.push(COMPS[j].icon+' '+COMPS[j].label); break; }
+    }
+  }
+
+  cart.push({id:boxId+'_'+Date.now(),boxId:boxId,name:box.name,price:box.price,emoji:box.emoji,isCommission:false,components:labels});
+  sel[boxId] = {};
+  renderBoxes();
+  pulseBadge();
+}
+
+function removeItem(el){
+  var id = el.dataset.id;
+  for(var i=0;i<cart.length;i++) if(cart[i].id!==id) nc.push(cart[i]);
+  cart = nc;
+  updateBadge();
+  renderCart();
+  renderSummary();
+}
+
+function updateBadge(){ document.getElementById('cbadge').textContent = cart.length; }
+
+function pulseBadge(){
+  updateBadge();
+  var b = document.getElementById('cbadge');
+  b.style.transform = 'scale(1.7)';
+  setTimeout(function(){ b.style.transform='scale(1)'; },300);
+}
+
+// ════════════════════════════════════════
+// COMMISSION → CART
+// ════════════════════════════════════════
+function commissionToCart(btn){
+  btn.classList.add('added');
+  btn.innerHTML = '✓ Added to Cart!';
+  btn.disabled = true;
+
+  var exists = false;
+  for(var i=0;i<cart.length;i++) if(cart[i].isCommission){ exists=true; break; }
+
+  if(!exists){
+    cart.push({id:'comm_'+Date.now(),boxId:'commission',name:'💎 Bedazzle Commission',price:0,emoji:'💎',isCommission:true,components:['✨ Fill in commission details in the wizard']});
+    pulseBadge();
+  }
+
+  setTimeout(function(){ goPage('bedazzle'); },1200);
+}
+
+// ════════════════════════════════════════
+// CHECKOUT RENDER
+// ════════════════════════════════════════
+function renderCart(){
+  var el = document.getElementById('cart-display');
+  if(!el) return;
+  if(!cart.length){
+    el.innerHTML = '<div class="cempty"><div class="cempty-ic">🛒</div><p style="font-weight:700;color:var(--tm);line-height:1.7;">Your cart is empty!<br>Go pick some mystery boxes ✨</p><button onclick="goPage(\'home\')" style="margin-top:1rem;background:linear-gradient(135deg,var(--pk),var(--lv));color:#fff;border:none;padding:.65rem 1.5rem;border-radius:50px;font-family:Nunito,sans-serif;font-weight:800;cursor:pointer;font-size:.86rem;">🛍️ Shop Now</button></div>';
+    return;
+  }
+  var html = '';
+  for(var i=0;i<cart.length;i++){
+    var item = cart[i];
+    var tags = '';
+    for(var j=0;j<item.components.length;j++) tags += '<span class="citag">'+item.components[j]+'</span>';
+    var priceHtml = item.isCommission ? '<span style="font-size:.72rem;color:var(--tm);font-weight:800;">Quoted</span>' : item.price+' KD';
+    html += '<div class="citem">'
+      +'<div class="cic">'+item.emoji+'</div>'
+      +'<div class="cii"><div class="cin">'+item.name+'</div><div class="citags">'+tags+'</div></div>'
+      +'<div style="display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;">'
+      +'<div class="cipr">'+priceHtml+'</div>'
+       +'<button class="cirm" onclick="removeItem(this)" data-id="'+item.id+'">&#10005;</button>'
+      +'</div></div>';
+  }
+  el.innerHTML = html;
+}
+
+function renderSummary(){
+  var el = document.getElementById('order-summary');
+  var btn = document.getElementById('po-btn');
+  if(!el) return;
+  if(!cart.length){ el.innerHTML=''; if(btn) btn.disabled=true; return; }
+
+  var boxItems = [];
+  var hasComm = false;
+  for(var i=0;i<cart.length;i++){
+    if(cart[i].isCommission) hasComm=true;
+    else boxItems.push(cart[i]);
+  }
+  var total = 0;
+  for(var i=0;i<boxItems.length;i++) total += boxItems[i].price;
+
+  var rows = '';
+  for(var i=0;i<cart.length;i++){
+    var item = cart[i];
+    rows += '<div class="orow"><span>'+item.name+'</span><span>'+(item.isCommission?'<em style="font-size:.78rem;">Quoted</em>':item.price+' KD')+'</span></div>';
+  }
+
+  var commNote = hasComm ? '<div style="background:rgba(245,200,66,.15);border:1.5px solid rgba(212,160,23,.4);border-radius:10px;padding:.55rem .75rem;margin-top:.55rem;font-size:.78rem;color:#92600a;font-weight:700;">💎 Commission price quoted via WhatsApp separately</div>' : '';
+
+  el.innerHTML = '<div class="osum"><h4>📦 Order Summary</h4>'+rows+'<div class="ototl"><span>Box Subtotal</span><span>'+total+' KD</span></div>'+commNote+'<div style="font-size:.75rem;color:var(--tm);margin-top:.38rem;font-weight:700;">+ Shipping charged separately</div></div>';
+  if(btn) btn.disabled = false;
+}
+
+// ════════════════════════════════════════
+// PLACE ORDER
+// ════════════════════════════════════════
+function gv(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
+function shopNow(){ goPage('home'); }
+
+function placeOrder(){
+  var fname=gv('co-fname'),lname=gv('co-lname'),phone=gv('co-phone'),email=gv('co-email');
+  var country=gv('co-country'),area=gv('co-area'),block=gv('co-block'),street=gv('co-street');
+  var house=gv('co-house'),postal=gv('co-postal'),notes=gv('co-notes');
+
+  var missing = [];
+  if(!fname) missing.push('First Name');
+  if(!lname) missing.push('Last Name');
+  if(!phone) missing.push('WhatsApp / Phone');
+  if(!email) missing.push('Email Address');
+  if(!country) missing.push('Country');
+  if(!area) missing.push('Governorate / Area');
+  if(!block) missing.push('Block');
+  if(!street) missing.push('Street');
+
+  // Highlight missing fields
+  var fields = {fname:'co-fname',lname:'co-lname',phone:'co-phone',email:'co-email',country:'co-country',area:'co-area',block:'co-block',street:'co-street'};
+  var required = {fname:fname,lname:lname,phone:phone,email:email,country:country,area:area,block:block,street:street};
+  var ids = Object.keys(fields);
+  for(var i=0;i<ids.length;i++){
+    var el = document.getElementById(fields[ids[i]]);
+    if(el) el.classList.toggle('err', !required[ids[i]]);
+  }
+
+  if(missing.length){
+    alert('Please fill in:\n\n• '+missing.join('\n• '));
+    return;
+  }
+  if(!cart.length){ alert('Your cart is empty! Add some boxes first 🎁'); return; }
+
+  var boxItems=[],hasComm=false,total=0;
+  for(var i=0;i<cart.length;i++){
+    if(cart[i].isCommission) hasComm=true;
+    else { boxItems.push(cart[i]); total+=cart[i].price; }
+  }
+
+  var addrParts = [];
+  if(house) addrParts.push('House/Apt '+house);
+  addrParts.push('Block '+block,'Street '+street,area,country);
+  if(postal) addrParts.push('Postal: '+postal);
+  var address = addrParts.join(', ');
+
+  var itemLines = '';
+  for(var i=0;i<cart.length;i++){
+    var item = cart[i];
+    if(item.isCommission){
+      itemLines += (i+1)+'. 💎 Bedazzle Commission — Price TBD\n';
+    } else {
+      itemLines += (i+1)+'. '+item.name+' — '+item.price+' KD\n   Themes: '+item.components.join(', ')+'\n';
+    }
+  }
+
+  var msg = '🎁 *New MysteryMart Order!*\n\n'
+    +'👤 *Name:* '+fname+' '+lname+'\n'
+    +'📱 *WhatsApp:* '+phone+'\n'
+    +'📧 *Email:* '+email+'\n\n'
+    +'📦 *Delivery Address:*\n'+address+'\n\n'
+    +'🛒 *Order Items:*\n'+itemLines+'\n'
+    +'💰 *Box Subtotal:* '+total+' KD'+(hasComm?' + Commission (TBD)':'')+'\n'
+    +'📦 *Shipping:* To be confirmed\n\n'
+    +'📝 *Notes:* '+(notes||'None')+'\n\n'
+    +'Please send payment link to confirm! ✨';
+
+  window.open('https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg),'_blank');
+
+  setTimeout(function(){
+    cart = [];
+    updateBadge();
+    var ids2 = ['co-fname','co-lname','co-phone','co-email','co-country','co-area','co-block','co-street','co-house','co-postal','co-notes'];
+    for(var i=0;i<ids2.length;i++){
+      var el=document.getElementById(ids2[i]);
+      if(el){ el.value=''; el.classList.remove('err'); }
+    }
+    document.getElementById('success-modal').classList.remove('hide');
+  },600);
+}
+
+function closeModal(){
+  document.getElementById('success-modal').classList.add('hide');
+  goPage('home');
+}
+
+// ════════════════════════════════════════
+// CONTACT
+// ════════════════════════════════════════
+function sendContact(){
+  var name=gv('ct-name'),email=gv('ct-email'),subject=gv('ct-subject'),msg=gv('ct-msg');
+  if(!name||!email||!msg){ alert('Please fill in name, email and message ✨'); return; }
+  var sub=encodeURIComponent('💌 MysteryMart: '+(subject||'General Inquiry')+' — '+name);
+  var body=encodeURIComponent('From: '+name+'\nEmail: '+email+'\nSubject: '+(subject||'General Inquiry')+'\n\nMessage:\n'+msg+'\n\n---\nSent via MysteryMart Contact Page');
+  window.location.href='mailto:snailtrailstories@gmail.com?subject='+sub+'&body='+body;
+  setTimeout(function(){
+    document.getElementById('ct-form').style.display='none';
+    document.getElementById('ct-sent').style.display='block';
+  },500);
+}
+
+// ════════════════════════════════════════
+// NEWSLETTER
+// ════════════════════════════════════════
+function doNewsletter(){
+  var inp=document.getElementById('nl-email');
+  if(inp.value.indexOf('@')>-1){ inp.value='🌟 You\'re in the dream club!'; inp.style.borderColor='var(--grn)'; }
+  else { inp.placeholder='⚠️ Please enter a valid email!'; }
+}
+
+// ════════════════════════════════════════
+// BEDAZZLE WIZARD
+// ════════════════════════════════════════
+function initWizard(){
+  var grid = document.getElementById('sw-grid');
+  if(!grid) return;
+  bzColors = [];
+  bzProduct = '';
+
+  // Render swatches
+  var html = '';
+  for(var i=0;i<BZ_COLORS.length;i++){
+    var c = BZ_COLORS[i];
+    var key = c.n.replace(/\s+/g,'_');
+    var isGrad = c.h.indexOf('gradient')>-1;
+    html += '<div class="swatch" id="sw-'+key+'" onclick="bzToggle(\''+c.n+'\',\''+key+'\')"><div class="swcirc" style="background:'+c.h+';'+(c.h==='#f8fafc'?'border:2px solid #ccc;':'')+'"></div>'+c.n+'</div>';
+  }
+  grid.innerHTML = html;
+
+  // Reset chips
+  var chipIds = ['pc-makeup','pc-skincare','pc-phonecase','pc-bag','pc-shoes','pc-other'];
+  for(var i=0;i<chipIds.length;i++){
+    var el=document.getElementById(chipIds[i]);
+    if(el) el.classList.remove('on');
+  }
+  var pd=document.getElementById('bz-pdetail');
+  if(pd) pd.style.display='none';
+  var pt=document.getElementById('bz-pdesc');
+  if(pt){ pt.value=''; pt.oninput=checkBzBtn2; }
+  var co=document.getElementById('bz-coother');
+  if(co){ co.value=''; co.oninput=checkBzBtn1; }
+  var fields=['bz-phone','bz-fname','bz-lname','bz-email','bz-budget','bz-extra'];
+  for(var i=0;i<fields.length;i++){
+    var el=document.getElementById(fields[i]); if(el) el.value='';
+  }
+
+  bzGoStep(1);
+  checkBzBtn1();
+  checkBzBtn2();
+}
+
+function bzToggle(name, key){
+  var idx = bzColors.indexOf(name);
+  var el = document.getElementById('sw-'+key);
+  if(!el) return;
+  if(idx>-1){ bzColors.splice(idx,1); el.classList.remove('on'); }
+  else { bzColors.push(name); el.classList.add('on'); }
+  checkBzBtn1();
+}
+
+function checkBzBtn1(){
+  var other = gv('bz-coother');
+  var btn = document.getElementById('bzb1');
+  if(btn) btn.disabled = bzColors.length===0 && !other;
+}
+
+function bzPick(type, el){
+  bzProduct = type;
+  var chipIds = ['pc-makeup','pc-skincare','pc-phonecase','pc-bag','pc-shoes','pc-other'];
+  for(var i=0;i<chipIds.length;i++){
+    var c=document.getElementById(chipIds[i]);
+    if(c) c.classList.remove('on');
+  }
+  el.classList.add('on');
+  var pd=document.getElementById('bz-pdetail');
+  if(pd) pd.style.display='block';
+  var lbl=document.getElementById('bz-plbl');
+  var txt=document.getElementById('bz-pdesc');
+  var cfg=BZ_LABELS[type];
+  if(cfg){
+    if(lbl) lbl.textContent=cfg.l;
+    if(txt) txt.placeholder=cfg.p;
+  }
+  checkBzBtn2();
+}
+
+function checkBzBtn2(){
+  var txt = gv('bz-pdesc');
+  var btn = document.getElementById('bzb2');
+  if(btn) btn.disabled = !bzProduct || !txt;
+}
+
+function bzGo(step){
+  bzGoStep(step);
+}
+
+function bzGoStep(step){
+  for(var i=1;i<=4;i++){
+    var panel=document.getElementById('bzs'+i);
+    if(panel) panel.classList.remove('on');
+    var dot=document.getElementById('bzd'+i);
+    if(dot){ dot.classList.remove('active','done'); }
+    var line=document.getElementById('bzl'+i);
+    if(line) line.classList.remove('done');
+  }
+  var activePanel=document.getElementById('bzs'+step);
+  if(activePanel) activePanel.classList.add('on');
+  for(var i=1;i<=4;i++){
+    var dot=document.getElementById('bzd'+i);
+    var line=document.getElementById('bzl'+i);
+    if(!dot) continue;
+    if(i<step){ dot.classList.add('done'); if(line) line.classList.add('done'); }
+    else if(i===step){ dot.classList.add('active'); }
+  }
+  window.scrollTo(0,0);
+}
+
+function bzSubmit(){
+  var phone=gv('bz-phone'),fname=gv('bz-fname'),lname=gv('bz-lname');
+  var email=gv('bz-email'),budget=gv('bz-budget'),extra=gv('bz-extra');
+  var colorOther=gv('bz-coother'),productText=gv('bz-pdesc');
+
+  if(!fname||!lname||!phone){
+    alert('Please fill in your Name and Phone Number ✨');
+    return;
+  }
+
+  var colorList = bzColors.join(', ')+(colorOther?(bzColors.length?', ':'')+colorOther:'');
+  var productType = bzProduct.charAt(0).toUpperCase()+bzProduct.slice(1);
+
+  var msg = '💎 *New Bedazzle Commission — MysteryMart!*\n\n'
+    +'👤 *Name:* '+fname+' '+lname+'\n'
+    +'📱 *Their Phone/WA:* '+phone+'\n'
+    +(email?'📧 *Email:* '+email+'\n':'')+'\n'
+    +'🎨 *Chosen Colors:*\n'+(colorList||'Not specified')+'\n\n'
+    +'🛍️ *Product Type:* '+productType+'\n'
+    +'*Product Description:*\n'+productText+'\n\n'
+    +'💰 *Budget:* '+(budget||'Not specified')+'\n\n'
+    +'📝 *Additional Notes:*\n'+(extra||'None')+'\n\n'
+    +'---\nSent via MysteryMart Bedazzle Commission Form ✨';
+
+  window.open('https://wa.me/96596696055?text='+encodeURIComponent(msg),'_blank');
+
+  // Update or add commission in cart
+  var commData = {
+    id:'comm_'+Date.now(),boxId:'commission',name:'💎 Bedazzle Commission',
+    price:0,emoji:'💎',isCommission:true,
+    components:['🎨 '+(colorList||'Custom'),'🛍️ '+productType+': '+productText.substring(0,42)+(productText.length>42?'…':'')]
+  };
+  var found=false;
+  for(var i=0;i<cart.length;i++){
+    if(cart[i].isCommission){ cart[i]=commData; found=true; break; }
+  }
+  if(!found) cart.push(commData);
+  updateBadge();
+
+  setTimeout(function(){ bzGoStep(4); },500);
+}
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+renderBoxes();
+</script>
+
+</body>
+</html>
